@@ -2,6 +2,8 @@
 #include "Circle.h"
 #include "Rectangle.h"
 #include "Square.h"
+#include <cmath>
+#include <stdexcept>
 
 using namespace std;
 
@@ -167,5 +169,42 @@ int main()
     cout << "Expected area: 49" << endl;
     cout << "Actual area: " << s1.getArea() << endl;
     
+    Circle c2(2.0, 3.0, 2.0, "Circle 2");
+
+    Rectangle r2(6.0, 3.0, "Rectangle 2");
+
+    BasicShape* shapes[5] = { &c1, &r1, &s1, &c2, &r2 };
+
+    double expectedArea[5] = 
+    {
+        78.53981633974483,
+        60.0,
+        49.0,
+        12.56637061435917,
+        18.0
+    };
+
+    cout << "\nTesting runtime polymorphism" << endl;
+
+    for (int i = 0; i < 5; i++)
+    {
+        shapes[i]->calcArea();
+
+        cout << "Name: " << shapes[i]->getName() << endl;
+        cout << "Actual area: " << shapes[i]->getArea() << endl;
+        cout << "Expected area: " << expectedArea[i] << endl;
+
+        if (std::fabs(shapes[i]->getArea() - expectedArea[i]) < 1e-9)
+        {
+            cout << "Result: Pass" << endl;
+        }
+        else
+        {
+            cout << "Result: Fail" << endl;
+        }
+
+        cout << endl;
+    }
+
     return 0;
 }
