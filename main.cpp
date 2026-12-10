@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Circle.h"
 #include "Rectangle.h"
+#include "Square.h"
 
 using namespace std;
 
@@ -104,5 +105,67 @@ int main()
     cout << "Expected area: 60" << endl;
     cout << "Actual area: " << r1.getArea() << endl;
 
+    cout << "\nTesting Square construction" << endl;
+
+    Square s1(4.0);
+
+    cout << "Name: " << s1.getName() << endl;
+    cout << "Side: " << s1.getSide() << endl;
+    cout << "Length: " << s1.getLength() << endl;
+    cout << "Width: " << s1.getWidth() << endl;
+    cout << "Expected area: 16" << endl;
+    cout << "Actual area: " << s1.getArea() << endl;
+
+    cout << "\nTesting setSide" << endl;
+
+    s1.setSide(5.0);
+
+    cout << "Side: " << s1.getSide() << endl;
+    cout << "Length: " << s1.getLength() << endl;
+    cout << "Width: " << s1.getWidth() << endl;
+    cout << "Expected area: 25" << endl;
+    cout << "Actual area: " << s1.getArea() << endl;
+
+    cout << "\nTesting Square through Rectangle pointer" << endl;
+
+    Rectangle* ptr = &s1;
+
+    ptr->setWidth(6.0);
+
+    cout << "Side: " << s1.getSide() << endl;
+    cout << "Length: " << s1.getLength() << endl;
+    cout << "Width: " << s1.getWidth() << endl;
+    cout << "Expected area: 36" << endl;
+    cout << "Actual area: " << s1.getArea() << endl;
+
+    cout << "\nTesting Square through Rectangle reference" << endl;
+
+    Rectangle& ref = s1;
+
+    ref.setLength(7.0);
+
+    cout << "Side: " << s1.getSide() << endl;
+    cout << "Length: " << s1.getLength() << endl;
+    cout << "Width: " << s1.getWidth() << endl;
+    cout << "Expected area: 49" << endl;
+    cout << "Actual area: " << s1.getArea() << endl;
+
+    cout << "\nTesting invalid Square side" << endl;
+
+    try
+    {
+        ptr->setWidth(-3.0);
+    }
+    catch (const std::invalid_argument& e)
+    {
+        cout << "Exception: " << e.what() << endl;
+    }
+
+    cout << "Side: " << s1.getSide() << endl;
+    cout << "Length: " << s1.getLength() << endl;
+    cout << "Width: " << s1.getWidth() << endl;
+    cout << "Expected area: 49" << endl;
+    cout << "Actual area: " << s1.getArea() << endl;
+    
     return 0;
 }
