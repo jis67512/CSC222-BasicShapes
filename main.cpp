@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Circle.h"
+#include "Rectangle.h"
 
 using namespace std;
 
@@ -62,6 +63,46 @@ int main()
     cout << "Actual radius: " << c1.getRadius() << endl;
     cout << "Expected area: 78.5398" << endl;
     cout << "Actual area: " << c1.getArea() << endl;
+
+    cout << "\nTesting Rectangle construction" << endl;
+
+    Rectangle r1(8.0, 4.0, "Rectangle 1");
+
+    cout << "Name: " << r1.getName() << endl;
+    cout << "Length: " << r1.getLength() << endl;
+    cout << "Width: " << r1.getWidth() << endl;
+    cout << "Expected area: 32" << endl;
+    cout << "Actual area: " << r1.getArea() << endl;
+
+    cout << "\nTesting length setter" << endl;
+
+    r1.setLength(10.0);
+
+    cout << "Expected area: 40" << endl;
+    cout << "Actual area: " << r1.getArea() << endl;
+
+    cout << "\nTesting width setter" << endl;
+
+    r1.setWidth(6.0);
+
+    cout << "Expected area: 60" << endl;
+    cout << "Actual area: " << r1.getArea() << endl;
+
+    cout << "\nTesting invalid rectangle width" << endl;
+
+    try
+    {
+        r1.setWidth(0.0);
+    }
+    catch (const std::invalid_argument& e)
+    {
+        cout << "Exception: " << e.what() << endl;
+    }
+
+    cout << "Expected width: 6" << endl;    
+    cout << "Actual width: " << r1.getWidth() << endl;
+    cout << "Expected area: 60" << endl;
+    cout << "Actual area: " << r1.getArea() << endl;
 
     return 0;
 }
