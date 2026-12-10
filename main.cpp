@@ -206,5 +206,88 @@ int main()
         cout << endl;
     }
 
+    cout << "\nTesting blank name" << endl;
+
+    try
+    {
+        c1.setName("   ");
+        cout << "Result: Fail" << endl;
+    }
+    catch (const std::invalid_argument& e)
+    {
+        cout << "Exception: " << e.what() << endl;
+    }
+
+
+    cout << "Expected name: Circle" << endl;
+    cout << "Actual name: " << c1.getName() << endl;
+
+    cout << "\nTesting Rectangle overflow" << endl;
+
+    try
+    {
+        r1.setLength(1e308);
+        cout << "Result: Fail" << endl;
+    }
+    catch (const std::invalid_argument& e)
+    {
+        cout << "Exception: " << e.what() << endl;
+    }
+
+    cout << "Expected length: 10" << endl;
+    cout << "Actual length: " << r1.getLength() << endl;
+    cout << "Expected width: 6" << endl;
+    cout << "Actual width: " << r1.getWidth() << endl;
+    cout << "Expected area: 60" << endl;
+    cout << "Actual area: " << r1.getArea() << endl;
+
+    cout << "\nTesting Square overflow" << endl;
+
+    try
+    {
+        ptr->setWidth(1e200);
+        cout << "Result: Fail" << endl;
+    }
+    catch (const std::invalid_argument& e)
+    {
+        cout << "Exception: " << e.what() << endl;
+    }
+
+
+    cout << "Side: " << s1.getSide() << endl;
+    cout << "Length: " << s1.getLength() << endl;
+    cout << "Width: " << s1.getWidth() << endl;
+    cout << "Expected area: 49" << endl;
+    cout << "Actual area: " << s1.getArea() << endl;
+
+    cout << "\nTesting small positive dimensions" << endl;
+
+    Rectangle small(0.001, 0.002, "Small Rectangle");
+
+    cout << "Expected area: 0.000002" << endl;
+    cout << "Actual area: " << small.getArea() << endl;
+
+    if (std::fabs(small.getArea() - 0.000002) < 1e-12)
+    {
+        cout << "Result: Pass" << endl;
+    }
+    else
+    {
+        cout << "Result: Fail" << endl;
+    }
+
+    cout << "\nTesting invalid constructor" << endl;
+
+    try
+    {
+        Circle invalidCircle(0.0, 0.0, -3.0);
+        cout << "Result: Fail" << endl;
+    }
+    catch (const std::invalid_argument& e)
+    {
+        cout << "Exception: " << e.what() << endl;
+        cout << "Result: Pass" << endl;
+    }
+
     return 0;
 }
